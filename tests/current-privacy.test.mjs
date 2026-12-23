@@ -23,6 +23,7 @@ test('current privacy sources cover all 44 locales with complete translated para
   for (const locale of manifest.locales) {
     const copy = validatePolicyCopy(await readCopy(locale.webLocale), locale.webLocale);
     assert.equal(copy.date, currentPolicyDate);
+    assert.ok(copy.crashReports.includes('Google Mobile Ads'), locale.webLocale);
     const html = await fs.readFile(path.join(root, locale.privacyUrl.slice(1)), 'utf8');
     assert.equal(html.split('id="google-play-crash-reports"').length, 2, locale.webLocale);
     assert.ok(html.includes(`<p id="google-play-crash-reports">${htmlEscape(copy.crashReports)}</p>`));
