@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Krasjrapporter. Slått av som standard. Hvis du slår på dette, sender Firebase Crashlytics krasjrapporter, enhetsinformasjon og installasjons-ID-er til Google for feilsøking fra neste gang appen starter. Du kan når som helst slå det av i innstillingene. Rapportene kan inneholde stakkspor, feilmeldinger, app- og systemversjoner og nylige hendelser hvis analyse er slått på. Etter 90 dager begynner Google å slette stakkspor og tilknyttede ID-er. Rapporter som allerede er sendt, slettes ikke når du slår av funksjonen.",
   "app": [
     "BALCO Converter leveres av TimPixelLab. Ingen appkonto er nødvendig. Appen har ikke tilgang til kontakter, nøyaktig posisjon eller mikrofonen. Valutaberegninger og historikk behandles lokalt; nettverks- og SDK-behandlingen som beskrives nedenfor, er separat.",
     "Forespørsler om valutakurser sendes til Frankfurter; forespørsler om kryptovaluta sendes til CoinGecko eller Kraken via HTTPS. Leverandørene mottar nettverksinformasjon som IP-adresse og forespurte valutaer, myntidentifikatorer eller datoer, men ikke innskrevne omregningsbeløp, navn på lagrede sett, historikk eller søketekst. Kurser og kataloger mellomlagres for bruk uten nett.",

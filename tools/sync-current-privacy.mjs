@@ -3,7 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..');
-export const currentPolicyDate = '2026-10-21';
+export const currentPolicyDate = '2026-12-23';
 export const policyAnchors = [
   'app-identity', 'exchange-rates', 'on-device-recognition', 'app-advertising-consent',
   'android-analytics', 'payments-scanner-unlimited', 'local-app-data', 'contact'
@@ -15,13 +15,16 @@ export function validatePolicyCopy(copy, locale) {
   if (!copy || typeof copy !== 'object' || Array.isArray(copy)) {
     throw new Error(`${locale}: policy must be an object`);
   }
-  const keys = ['date', 'app', 'analyticsLink', 'webHeading', 'web'].sort();
+  const keys = ['date', 'crashReports', 'app', 'analyticsLink', 'webHeading', 'web'].sort();
   if (JSON.stringify(Object.keys(copy).sort()) !== JSON.stringify(keys)
-      || copy.date !== currentPolicyDate || !Array.isArray(copy.app) || copy.app.length !== 8
+      || copy.date !== currentPolicyDate
+      || typeof copy.crashReports !== 'string' || !copy.crashReports.startsWith('Google Play 1.621+ · ')
+      || !copy.crashReports.includes('Firebase Crashlytics') || !copy.crashReports.includes('90')
+      || !Array.isArray(copy.app) || copy.app.length !== 8
       || !Array.isArray(copy.web) || copy.web.length !== 2) {
     throw new Error(`${locale}: incomplete or unexpected current policy schema`);
   }
-  for (const value of [...copy.app, copy.analyticsLink, copy.webHeading, ...copy.web]) {
+  for (const value of [...copy.app, copy.crashReports, copy.analyticsLink, copy.webHeading, ...copy.web]) {
     if (typeof value !== 'string' || !value.trim() || value !== value.trim()
         || /[\uFFFD\u0000]/.test(value)) {
       throw new Error(`${locale}: empty, untrimmed or invalid policy text`);
@@ -43,7 +46,8 @@ export function renderPolicyArticle(copy) {
   validatePolicyCopy(copy, 'render');
   return '<article class="policy-card">\n      <!-- PRIVACY_1_612_START -->\n'
     + appParagraphs(copy).map((paragraph, i) =>
-      `      <p id="${policyAnchors[i]}">${htmlEscape(paragraph)}</p>`).join('\n\n')
+      `      <p id="${policyAnchors[i]}">${htmlEscape(paragraph)}</p>`
+        + (i === 4 ? `\n\n      <p id="google-play-crash-reports">${htmlEscape(copy.crashReports)}</p>` : '')).join('\n\n')
     + `\n\n      <h2 id="website-analytics">${htmlEscape(copy.webHeading)}</h2>\n`
     + copy.web.map((paragraph, i) =>
       `      <p${i === 1 ? ' id="website-advertising"' : ''}>${htmlEscape(paragraph)}</p>`).join('\n\n')

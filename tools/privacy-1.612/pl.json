@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Raporty o awariach. Domyślnie wyłączone. Po włączeniu tej opcji od następnego uruchomienia aplikacji Firebase Crashlytics wysyła do Google raporty o awariach, dane urządzenia i identyfikatory instalacji w celu diagnozowania błędów. Opcję można w każdej chwili wyłączyć w ustawieniach. Raporty mogą zawierać ślady stosu, komunikaty o błędach, wersje aplikacji i systemu oraz ostatnie zdarzenia, jeśli włączono analitykę. Po 90 dniach Google zaczyna usuwać ślady stosu i powiązane identyfikatory. Wyłączenie tej opcji nie usuwa wysłanych już raportów.",
   "app": [
     "BALCO Converter jest udostępniany przez TimPixelLab. Konto w aplikacji nie jest wymagane. Aplikacja nie ma dostępu do kontaktów, dokładnej lokalizacji ani mikrofonu. Obliczenia walutowe i historia są lokalne; opisane poniżej przetwarzanie sieciowe i przez SDK odbywa się oddzielnie.",
     "Zapytania o kursy walut trafiają do Frankfurter, a zapytania o kryptowaluty do CoinGecko lub Kraken przez HTTPS. Dostawcy otrzymują informacje sieciowe, takie jak adres IP, oraz żądane waluty, identyfikatory kryptowalut lub daty, ale nie wprowadzone kwoty przeliczeń, nazwy zapisanych zestawów, historię ani tekst wyszukiwania. Kursy i katalogi są przechowywane w pamięci podręcznej do użytku offline.",

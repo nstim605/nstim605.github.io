@@ -41,7 +41,7 @@ test('all 44 policies contain current subscription and legacy-restore disclosure
       `${locale.webLocale}: end marker`);
     assert.equal((html.match(/id="payments-scanner-unlimited"/g) ?? []).length, 1,
       `${locale.webLocale}: section anchor`);
-    assert.match(html, /<p class="policy-meta">2026-10-21<\/p>/, `${locale.webLocale}: date`);
+    assert.match(html, /<p class="policy-meta">2026-12-23<\/p>/, `${locale.webLocale}: date`);
     assert.ok(html.includes(`<p id="payments-scanner-unlimited">${currentHtmlEscape(localized.app[5])}</p>`),
       `${locale.webLocale}: localized data handling`);
     assert.ok(html.includes('Scanner Unlimited'), `${locale.webLocale}: legacy product`);

@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Absturzberichte. Standardmäßig deaktiviert. Wenn Sie diese Option aktivieren, sendet Firebase Crashlytics ab dem nächsten App-Start Absturzberichte, Geräteinformationen und Installations-IDs zur Fehlerdiagnose an Google. Sie können die Option jederzeit in den Einstellungen deaktivieren. Berichte können Stacktraces, Fehlermeldungen, App- und Betriebssystemversionen sowie bei aktivierter Analyse die letzten Ereignisse enthalten. Nach 90 Tagen beginnt Google mit dem Löschen der Stacktraces und zugehörigen Kennungen. Bereits gesendete Berichte bleiben beim Deaktivieren erhalten.",
   "app": [
     "BALCO Converter wird von TimPixelLab bereitgestellt. Ein App-Konto ist nicht erforderlich. Die App greift weder auf Kontakte noch auf den genauen Standort oder das Mikrofon zu. Währungsberechnungen und Verlauf bleiben lokal; die nachfolgend beschriebene Netzwerk- und SDK-Verarbeitung erfolgt davon getrennt.",
     "Wechselkursanfragen werden über HTTPS an Frankfurter gesendet, Kryptowährungsanfragen an CoinGecko oder Kraken. Die Anbieter erhalten Netzwerkinformationen wie eine IP-Adresse sowie angefragte Währungen, Coin-Kennungen oder Datumsangaben, jedoch keine eingegebenen Umrechnungsbeträge, Namen gespeicherter Sets, Verlaufsdaten oder Suchtexte. Kurse und Kataloge werden für die Offline-Nutzung zwischengespeichert.",

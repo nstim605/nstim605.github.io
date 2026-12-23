@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Laporan kerusakan aplikasi. Nonaktif secara default. Jika diaktifkan, mulai saat aplikasi dibuka kembali, Firebase Crashlytics mengirim laporan kerusakan, informasi perangkat, dan ID penginstalan ke Google untuk mendiagnosis error. Anda dapat menonaktifkannya kapan saja di setelan. Laporan dapat memuat pelacakan tumpukan panggilan, pesan kesalahan, versi aplikasi dan sistem operasi, serta peristiwa terbaru jika analisis aktif. Setelah 90 hari, Google mulai menghapus jejak tumpukan dan pengenal terkait. Menonaktifkan pengiriman tidak menghapus laporan yang sudah dikirim.",
   "app": [
     "BALCO Converter disediakan oleh TimPixelLab. Akun aplikasi tidak diperlukan. Aplikasi tidak mengakses kontak, lokasi presisi, atau mikrofon. Perhitungan mata uang dan riwayatnya bersifat lokal; pemrosesan jaringan dan SDK yang dijelaskan di bawah ini terpisah.",
     "Permintaan kurs dikirim ke Frankfurter; permintaan mata uang kripto dikirim ke CoinGecko atau Kraken melalui HTTPS. Penyedia menerima informasi jaringan seperti alamat IP serta mata uang, pengenal koin, atau tanggal yang diminta, tetapi bukan jumlah konversi yang dimasukkan, nama kumpulan tersimpan, riwayat, atau teks pencarian. Kurs dan katalog disimpan dalam cache untuk penggunaan offline.",

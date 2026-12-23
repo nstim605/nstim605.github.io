@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Izvještaji o rušenju. Podrazumijevano isključeno. Ako uključite ovu opciju, od sljedećeg pokretanja aplikacije Firebase Crashlytics šalje Googleu izvještaje o rušenju, podatke o uređaju i identifikatore instalacije radi otkrivanja grešaka. Možete je isključiti u postavkama u bilo kojem trenutku. Izvještaj može sadržavati stog poziva, poruke o greškama, verzije aplikacije i sistema te nedavne događaje ako je analitika uključena. Nakon 90 dana Google počinje brisati stogove poziva i povezane identifikatore. Isključivanje slanja ne briše već poslane izvještaje.",
   "app": [
     "BALCO Converter pruža TimPixelLab. Račun u aplikaciji nije potreban. Aplikacija ne pristupa kontaktima, preciznoj lokaciji ni mikrofonu. Izračuni valuta i historija su lokalni; mrežna obrada i obrada putem SDK-a opisane u nastavku su odvojene.",
     "Zahtjevi za devizne kurseve šalju se servisu Frankfurter; zahtjevi za kriptovalute servisima CoinGecko ili Kraken putem HTTPS-a. Pružaoci dobijaju mrežne informacije, poput IP adrese, i tražene valute, identifikatore kriptovaluta ili datume, ali ne i unesene iznose konverzija, nazive sačuvanih skupova, historiju ili tekst pretrage. Kursevi i katalozi spremaju se u predmemoriju za korištenje van mreže.",

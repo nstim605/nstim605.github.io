@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Rapporti sugli arresti anomali. Opzione disattivata per impostazione predefinita. Se la attivi, dal prossimo avvio dell’app Firebase Crashlytics invierà a Google rapporti sugli arresti anomali, dati del dispositivo e identificatori di installazione per diagnosticare gli errori. Puoi disattivarla in qualsiasi momento nelle impostazioni. I rapporti possono includere tracce dello stack, messaggi di errore, versioni dell’app e del sistema e, se l’analisi è attiva, eventi recenti. Dopo 90 giorni Google inizia a eliminare le tracce dello stack e gli identificatori associati. La disattivazione non elimina i rapporti già inviati.",
   "app": [
     "BALCO Converter è fornito da TimPixelLab. Non è necessario un account dell’app. L’app non accede ai contatti, alla posizione precisa o al microfono. I calcoli valutari e la cronologia sono locali; le elaborazioni di rete e degli SDK descritte di seguito sono separate.",
     "Le richieste dei tassi di cambio vengono inviate a Frankfurter; quelle delle criptovalute a CoinGecko o Kraken tramite HTTPS. I fornitori ricevono informazioni di rete, come l’indirizzo IP e le valute, gli identificativi delle monete o le date richieste, ma non gli importi inseriti per la conversione, i nomi dei gruppi salvati, la cronologia o il testo delle ricerche. Tassi e cataloghi vengono memorizzati nella cache per l’uso offline.",

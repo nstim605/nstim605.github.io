@@ -1,5 +1,6 @@
 {
-  "date": "2026-10-21",
+  "date": "2026-12-23",
+  "crashReports": "Google Play 1.621+ · Összeomlási jelentések. Alapból kikapcsolva. Ha bekapcsolja, az alkalmazás következő indításától a Firebase Crashlytics összeomlási jelentéseket, eszközadatokat és telepítési azonosítókat küld a Google-nak a hibák feltárásához. A beállításokban bármikor kikapcsolhatja. A jelentések tartalmazhatják a hívási vermet, a hibaüzeneteket, az alkalmazás és a rendszer verzióját, bekapcsolt elemzés esetén pedig a legutóbbi eseményeket is. A Google 90 nap után kezdi törölni a veremnyomokat és a kapcsolódó azonosítókat. A kikapcsolás nem törli a már elküldött jelentéseket.",
   "app": [
     "A BALCO Converter szolgáltatója a TimPixelLab. Az alkalmazás használatához nem szükséges fiók. Az alkalmazás nem fér hozzá a névjegyekhez, a pontos helyadatokhoz vagy a mikrofonhoz. A pénznemszámítások és az előzmények helyben maradnak; az alábbi hálózati és SDK-adatkezelés ettől elkülönül.",
     "Az árfolyamlekérések a Frankfurter szolgáltatáshoz, a kriptovaluta-lekérések a CoinGecko vagy a Kraken szolgáltatáshoz kerülnek HTTPS-en keresztül. A szolgáltatók hálózati információkat, például IP-címet, valamint a lekért pénznemeket, érmeazonosítókat vagy dátumokat kapják meg, de a megadott átváltási összegeket, a mentett készletek neveit, az előzményeket és a keresési szöveget nem. Az árfolyamokat és katalógusokat az alkalmazás gyorsítótárazza az offline használathoz.",

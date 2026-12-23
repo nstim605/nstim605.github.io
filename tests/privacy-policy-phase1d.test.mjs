@@ -104,9 +104,15 @@ test('all Android in-app policies contain the complete current localized disclos
   for (const locale of manifest.locales) {
     const { xml, body } = await androidPolicy(locale);
     const localized = await currentCopy(locale);
+    // Version 38 ships the base policy and the Google Play consent text separately.
+    const crashXml = await fs.readFile(path.join(path.dirname(resourceFile(locale)), 'crash_reporting.xml'), 'utf8');
+    for (const key of ['crash_reports_title', 'crash_reports_description']) {
+      const value = crashXml.match(new RegExp(`<string name="${key}">([^<]+)</string>`))?.[1];
+      assert.ok(value && localized.crashReports.includes(value), `${locale.webLocale}:${key}`);
+    }
     assert.equal(body, appParagraphs(localized).join('\n\n'), `${locale.androidLocale}:complete policy`);
-    assert.ok(xml.includes(`<string name="privacy_last_updated">${localized.date}</string>`),
-      `${locale.androidLocale}:current date`);
+    assert.ok(xml.includes(`<string name="privacy_last_updated">2026-10-21</string>`),
+      `${locale.androidLocale}:bundled policy date`);
     assert.ok(body.split(/\n\n+/)[1]?.length > 30, `${locale.androidLocale}:Frankfurter disclosure`);
     assert.doesNotMatch(xml, mojibake, `${locale.androidLocale}:mojibake`);
   }

@@ -23,11 +23,15 @@ test('current privacy sources cover all 44 locales with complete translated para
   for (const locale of manifest.locales) {
     const copy = validatePolicyCopy(await readCopy(locale.webLocale), locale.webLocale);
     assert.equal(copy.date, currentPolicyDate);
+    const html = await fs.readFile(path.join(root, locale.privacyUrl.slice(1)), 'utf8');
+    assert.equal(html.split('id="google-play-crash-reports"').length, 2, locale.webLocale);
+    assert.ok(html.includes(`<p id="google-play-crash-reports">${htmlEscape(copy.crashReports)}</p>`));
+    assert.ok(html.includes(`<p class="policy-meta">${currentPolicyDate}</p>`));
     assert.deepEqual(urls(copy), urls(english), `${locale.webLocale}: unchanged provider URLs`);
-    for (const [index, paragraph] of [...copy.app, copy.analyticsLink, ...copy.web].entries()) {
+    for (const [index, paragraph] of [...copy.app, copy.crashReports, copy.analyticsLink, ...copy.web].entries()) {
       assert.ok(paragraph.length > 30, `${locale.webLocale}:${index}: full paragraph`);
       if (locale.webLocale !== 'en') {
-        assert.notEqual(paragraph, [...english.app, english.analyticsLink, ...english.web][index],
+        assert.notEqual(paragraph, [...english.app, english.crashReports, english.analyticsLink, ...english.web][index],
           `${locale.webLocale}:${index}: English fallback`);
       }
     }
@@ -42,7 +46,7 @@ test('current privacy sources cover all 44 locales with complete translated para
 
 test('current privacy schema rejects missing, partial or unexpected copy', async () => {
   const english = await readCopy('en');
-  for (const copy of [null, [], { ...english, app: english.app.slice(0, 7) },
+  for (const copy of [null, [], { ...english, crashReports: '' }, { ...english, app: english.app.slice(0, 7) },
     { ...english, web: english.web.slice(0, 1) }, { ...english, analyticsLink: '' },
     { ...english, date: '2026-10-11' }, { ...english, unexpected: true },
     { ...english, webHeading: '\uFFFD' }]) {
@@ -66,7 +70,7 @@ test('privacy-only generation preserves surrounding HTML and is idempotent', asy
   const before = '<header>KEEP</header>\n<p class="policy-meta">old</p>\n'
     + '<article class="policy-card">old disclosure</article>\n<footer>KEEP</footer>';
   const after = updatePolicyDocument(before, english);
-  assert.equal(after, '<header>KEEP</header>\n<p class="policy-meta">2026-10-21</p>\n'
+  assert.equal(after, '<header>KEEP</header>\n<p class="policy-meta">2026-12-23</p>\n'
     + renderPolicyArticle(english) + '\n<footer>KEEP</footer>');
   assert.equal(updatePolicyDocument(after, english), after);
   assert.throws(() => updatePolicyDocument('<article class="policy-card">old</article>', english));
